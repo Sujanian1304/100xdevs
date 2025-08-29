@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quiz-app</title>
+    <style>
+        body{
+            background-color: grey;
+        }
+       #mainbody{
+        height: 500px;
+        width: 500px;
+        margin:80px;
+        border-radius:10px;
+         background-color: white;
+       }
+       #question{
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+        height:170px;
+        text-align: center;
+       }
+       #q1{
+        padding-top:70px;
+       }
+       #options{
+        height:170px;
+        width: 300px;
+        margin-top: 40px;
+        margin-left: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: larger;
+        font-weight: 900;
+       }
+       label input[type="checkbox"] {
+          vertical-align: middle;
+           transform: scale(1.3);
+           margin-right: 15px;
+        }
+        #submit{
+            height: 100px;
+            padding-top: 70px;
+        }
+        #final{
+            height: 50px;
+            width: 500px;
+            border-radius: 0px 0px 10px 10px;
+            background-color: rgb(221, 39, 97);
+        }
+    </style>
+</head>
+<body>
+    <div id="mainbody">
+        <div id="question">
+            <h1 id="q1">Which language runs in a web browser?</h1>
+        </div>
+        <div id="options">
+            <label>
+                <input id="a" type="radio" onclick="checkans(id)"></input>
+                <label id="al">java</label>
+        </label>
+         <label >
+            <input id="b" type="radio"  onclick="checkans(id)"></input>
+            <label id="bl">c</label>
+        </label>
+         <label > 
+            <input id="c" type="radio"  onclick="checkans(id)"></input>
+            <label id="cl">python</label>
+        </label>
+         <label >
+            <input id="d" type="radio"  onclick="checkans(id)"></input>
+            <label id="dl">javascript</label>
+        </label>
+        </div>
+        <div id="submit">
+            <button id="final"  onclick="changQues()">submit</button>
+        </div>
+    </div>
+</body>
+<script>
+    let data=[];
+    const quizData = [{
+    "question": "Which language runs in a web browser?",
+    "a": "Java",
+    "b": "C",
+    "c": "Python",
+    "d": "JavaScript",
+    "correct": "d",
+},
+{
+    "question": "What does CSS stand for?",
+    "a": "Central Style Sheets",
+    "b": "Cascading Style Sheets",
+    "c": "Cascading Simple Sheets",
+    "d": "Cars SUVs Sailboats",
+    "correct": "b",
+},
+{
+    "question": "What does HTML stand for?",
+    "a": "Hypertext Markup Language",
+    "b": "Hypertext Markdown Language",
+    "c": "Hyperloop Machine Language",
+    "d": "Helicopters Terminals Motorboats Lamborginis",
+    "correct": "a",
+},
+{
+    "question": "What year was JavaScript launched?",
+    "a": "1996",
+    "b": "1995",
+    "c": "1994",
+    "d": "none of the above",
+    "correct": "b",
+},
+// you can add more quiz here
+]    
+    let cnt=0;
+    function checkans(id){
+                if(id==quizData[cnt].correct) data.push(1);
+                else data.push(0);
+                const cb=document.getElementById(id);
+    }
+    function reloadPage(){
+        let div=document.querySelector("#newdiv");
+        document.querySelector("#mainbody").removeChild(div);
+
+    }
+    function changQues(){
+        cnt+=1;
+         let ques=document.querySelector("#q1");
+         ques.innerHTML=quizData[cnt].question;
+         let a=document.querySelector("#a");
+         let b=document.querySelector("#b");
+         let c=document.querySelector("#c");
+         let d=document.querySelector("#d");
+         a.checked=false;
+         b.checked=false;
+         c.checked=false;
+         d.checked=false;
+         document.querySelector("#al").textContent=quizData[cnt].a;
+         document.querySelector("#bl").textContent=quizData[cnt].b;
+         document.querySelector("#cl").textContent=quizData[cnt].c;
+         document.querySelector("#dl").textContent=quizData[cnt].d;
+      if(cnt==3){
+        let tr=0;let fl=0;
+        for(let i=0;i<data.length;i++){
+            if(data[i]==1) tr+=1;
+            else fl+=1;
+        }
+        let but=document.querySelector("#submit");
+        let opt=document.querySelector("#options");
+        let ques=document.querySelector("#question");
+        document.querySelector("#mainbody").removeChild(opt);
+        document.querySelector("#mainbody").removeChild(but);
+        document.querySelector("#mainbody").removeChild(ques);
+        let newdiv=document.createElement("div");
+        newdiv.setAttribute("id","newdiv");
+        let newtxt=document.createElement("span");
+        newtxt.innerHTML="you answered "+ tr +"/4 questions correctly ";
+        let newbut=document.createElement("button");
+        newbut.innerHTML="Reload";
+        newbut.setAttribute("onclick", "reloadPage()");
+        newdiv.appendChild(newtxt);
+        newdiv.appendChild(newbut);
+        document.querySelector("#mainbody").appendChild(newdiv);
+      }
+    }
+</script>
+</html>

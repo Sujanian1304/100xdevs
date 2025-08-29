@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bgcolor</title>
+    <style>
+    
+ body {
+  position: relative; 
+  min-height: 100vh; 
+  /*background-color: red;*/
+   }
+
+.footer-div {
+    display: flex;
+    justify-content: space-between;
+  position: absolute;
+  bottom: 30px;
+  width: 60%; 
+  margin-left:300px;
+  /*background-color:red;*/
+  border-style: solid;
+  border-color: white;
+  box-shadow: 3px 3px wheat;
+}
+#red{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color: red;
+    border-radius: 10px;
+}
+#yellow{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    background-color: yellow;
+    border-radius: 10px;
+}
+#green{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color: green;
+    border-radius: 10px;
+}
+#blue{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color: blue;
+    border-radius: 10px;
+}
+#purple{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color:purple;
+    border-radius: 10px;
+}
+#default{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color:orange;
+    border-radius: 10px;
+}
+#black{
+    width: 90px;
+    height:35px;
+    font-size: 18px;
+    color: white;
+    text-align: center;
+    background-color:black;
+    border-radius: 10px;
+}
+
+    </style>
+</head>
+<body>
+    <div class="footer-div">
+        <button  id="red" onclick="changeColor(id)">red</button>
+        <button id="yellow" onclick="changeColor(id)">yellow</button>
+        <button id="black" onclick="changeColor(id)">black</button>
+        <button id="purple" onclick="changeColor(id)">purple</button>
+        <button id="green" onclick="changeColor(id)">green</button>
+        <button id="blue" onclick="changeColor(id)">blue</button>
+        <button id="default" onclick="changeColor(id)">default</button>
+    </div>
+    <script>
+        function changeColor(color){
+           if(color!="default") document.querySelector("body").setAttribute('style','background-color:'+color+';');
+           else document.querySelector("body").setAttribute('style','background-color:white;');
+        }
+    </script>
+</body>
+</html>

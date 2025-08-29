@@ -4,7 +4,7 @@ const jwt=require("jsonwebtoken");
 const {secretkey_user}=require("../configure");
 const {z}= require("zod");
 const bcrypt=require("bcrypt");
-const {usermodel}=require("../db");
+const {usermodel, coursemodel}=require("../db");
 const { userMiddleware }=require("../middleware/user");
 userRouter.post("/signup",async (req,res)=>{
     const reqbody=z.object({
@@ -54,8 +54,12 @@ userRouter.post("/signin",async (req,res)=>{
             res.status(404).json({message:"wrong password"});
         }
 })
-userRouter.get("/mycourse",userMiddleware,(req,res)=>{
-  
+userRouter.get("/mycourse",userMiddleware,async (req,res)=>{
+      const userId=req.userId;
+      const courses=await coursemodel.find({
+        userId:userId
+      })
+      res.json({message:"your course",courses});
 })
 module.exports={
     userRouter

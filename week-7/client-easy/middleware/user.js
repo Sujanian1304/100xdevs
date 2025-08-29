@@ -1,3 +1,4 @@
+const jwt =require("jsonwebtoken");
 const { secretkey_user }=require("../configure");
 
 function userMiddleware(req,res,next){

@@ -69,24 +69,30 @@ adminRouter.post("/createCourse",adminMiddleware,async(req,res)=>{
         creatorId:adminId
 
     })
-    res.json({message:"course created",courseId=course._id});
+    res.json({message:"course created",courseId:course._id});
     
 })
 adminRouter.put("/Course",adminMiddleware,async(req,res)=>{
     const adminId=req.userId;
-    const { title,description,imageurl,price }=req.body;
-    const course=await coursemodel.findOne({
+    const { title,description,imageurl,price,courseId }=req.body;
+    const course=await coursemodel.updateOne({_id:courseId,creatorId:adminId},{
+        title:title,
+        description:description,
+        imageurl:imageurl,
+        price:price,
         creatorId:adminId
+
     })
-   
-    
-})
-adminRouter.delete("/DeleteCourse",(req,res)=>{
+    res.json({message:"course created",courseId:course._id});
     
 })
 
-adminRouter.post("/",(req,res)=>{
-    
+adminRouter.post("/course/bulk",adminMiddleware,async (req,res)=>{
+    const adminId=req.userId;
+    const courses=await coursemodel.find({
+        creatorId:adminId
+    })
+    res.json({message:"course created",courses});
 })
 
 module.exports={

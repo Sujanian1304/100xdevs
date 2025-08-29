@@ -1,3 +1,4 @@
+const jwt=require("jsonwebtoken");
 const { secretkey_admin }=require("../configure");
 
 function adminMiddleware(req,res,next){
